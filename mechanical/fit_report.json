@@ -1,0 +1,77 @@
+{
+  "project": "ProbeVise-M3",
+  "cad_engine": "FreeCAD 1.1.4",
+  "total_custom_parts": 7,
+  "total_checked_bodies": 11,
+  "max_interference_mm3": 0.0,
+  "collisions": [],
+  "fit_pass": true,
+  "total_material_volume_cm3": 595.44,
+  "estimated_petg_mass_g": 340.3,
+  "estimated_al6061_mass_g": 1607.7,
+  "parts": {
+    "01_Base_Frame": {
+      "volume_cm3": 238.85,
+      "bbox_mm": [
+        180.0,
+        110.0,
+        14.0
+      ],
+      "valid": true
+    },
+    "02_End_Block_Left": {
+      "volume_cm3": 117.06,
+      "bbox_mm": [
+        24.0,
+        92.0,
+        56.0
+      ],
+      "valid": true
+    },
+    "03_End_Block_Right": {
+      "volume_cm3": 80.25,
+      "bbox_mm": [
+        22.0,
+        92.0,
+        42.0
+      ],
+      "valid": true
+    },
+    "04_Sliding_Jaw": {
+      "volume_cm3": 112.48,
+      "bbox_mm": [
+        24.0,
+        92.0,
+        55.5
+      ],
+      "valid": true
+    },
+    "05_Knurled_Handwheel": {
+      "volume_cm3": 20.82,
+      "bbox_mm": [
+        22.0,
+        37.58,
+        37.58
+      ],
+      "valid": true
+    },
+    "06_Probe_Clamp_Tower": {
+      "volume_cm3": 19.52,
+      "bbox_mm": [
+        22.0,
+        16.0,
+        68.0
+      ],
+      "valid": true
+    },
+    "07_Probe_Holder_Jaw": {
+      "volume_cm3": 6.46,
+      "bbox_mm": [
+        18.0,
+        32.5,
+        14.0
+      ],
+      "valid": true
+    }
+  }
+}
