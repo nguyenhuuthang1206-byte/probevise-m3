@@ -1,60 +1,90 @@
-# ProbeVise-M3 — Parametric Dual-Rail PCB Soldering Vise & Oscilloscope Probe Holder
+# ProbeVise-M3: board vise with probe holder
 
-![ProbeVise-M3 Cover](docs/img/probevise_cover_7x5.png)
+A 3D printed vise that holds a circuit board flat while you solder or measure, with an arm that keeps an oscilloscope probe in place.
 
-**ProbeVise-M3** is a 100% open-source, parametric mechanical fixture engineered in **FreeCAD 1.1** for electronics engineers, makers, and repair benches. It combines an anti-racking **dual Ø8 mm steel rail + central M8 leadscrew** PCB soldering vise (15–115 mm clamping range) with an integrated **articulated oscilloscope / pogo-pin probe holder** mounted on a weighted magnetic base.
+![ProbeVise-M3 rev 1.1 holding a board, rendered from the CAD files](docs/img/cover.jpg)
 
-Every part is designed from a single parametric Python CAD script (`mechanical/build_probevise.py`) with **0.0 mm³ boolean interference** across all 11 bodies (7 custom parts + 4 off-the-shelf hardware components) and obeys **dual DFM guidelines** for both **3D Printing (FDM / SLA / SLS)** and **3-Axis CNC Machining (Aluminum 6061 / Delrin)**.
+*Rendered from the CAD files.*
 
-- **Interactive Showcase & Mass/Clamping Calculator:** https://nguyenhuuthang1206-byte.github.io/probevise-m3/
-- **License:** CERN-OHL-S v2 (Open Hardware)
+> **Status:** Rev 1.1 is a checked CAD design. No unit has been printed yet, and clamping force has not been measured. Do not print rev 1.0; it cannot be assembled.
 
----
+Project page with a 3D view: https://nguyenhuuthang1206-byte.github.io/probevise-m3/
 
-## Mechanical Architecture
+## Specification
 
-![Exploded View](docs/img/probevise_exploded.png)
+- Board width: 10 to 100 mm between the jaws
+- Board thickness: up to 2.0 mm
+- Board length: no limit, the grooves are open at both ends
+- Probe diameter: about 9 to 10.5 mm
+- Base: 180 x 132 x 14 mm
+- Printed volume: 649 cm3 in seven parts, solid
 
-### 7 Custom Parametric Parts (`mechanical/step/` & `mechanical/stl/`)
-| # | Part | Bounding Box (mm) | Volume (cm³) | Key Mechanical Features |
-|---|------|-------------------|--------------|-------------------------|
-| 01 | `01_Base_Frame` | `180.0 × 110.0 × 14.0` | `238.85` | Central debris pocket, 4× `Ø10.3×3.2 mm` magnet pockets, 4× `M4` bench counterbores, 4× `M4` + 2× `M3` heat-set insert bosses |
-| 02 | `02_End_Block_Left` | `24.0 × 92.0 × 56.0` | `117.06` | Fixed jaw with stepped `2.4 mm` PCB groove (`3.0 mm` depth) + `6.0 mm` underside component relief, dual `Ø8.25 mm` rail bores + `M3` set-screw locks |
-| 03 | `03_End_Block_Right` | `22.0 × 92.0 × 42.0` | `80.25` | Drive-side rail block with `M8` thru-bore and `Ø17 × 3.0 mm` thrust-washer counterbore |
-| 04 | `04_Sliding_Jaw` | `24.0 × 92.0 × 55.5` | `112.48` | Parallel anti-racking carriage (`0.6 mm` floor clearance), dual `Ø8.35 mm` smooth bores, captive `M8` hex nut pocket (`13.2 mm` AF), symmetrical stepped PCB jaw |
-| 05 | `05_Knurled_Handwheel` | `22.0 × 38.0 × 38.0` | `20.82` | 12 ergonomic grip flutes, captive `M8` hex nut pocket, radial `M3` locking screw |
-| 06 | `06_Probe_Clamp_Tower` | `22.0 × 16.0 × 68.0` | `19.52` | South-rail mount (2× `M3`), cable-tie pass-through window, top `M4` tilt pivot (`Z = 75 mm`) |
-| 07 | `07_Probe_Holder_Jaw` | `18.0 × 32.5 × 14.0` | `6.46` | `Ø10.5 mm` split-flexure clamp for standard `Ø9–12 mm` oscilloscope probes / pogo holders with `M3` pinch screw |
+## Hardware to buy
 
-### Off-the-Shelf Hardware BOM
-| Qty | Specification | Purpose |
-|-----|---------------|---------|
-| 2 | `Ø8 × 160 mm` hardened linear steel shaft | Parallel anti-racking guide rails (`Y = ±32 mm`, `Z = 34 mm`) |
-| 1 | `M8 × 178 mm` threaded rod / `Tr8×2` leadscrew | Central clamping drive (`15–115 mm` PCB travel) |
-| 2 | `M8` hex nut (`13 mm` AF) + 1× `M8` thrust washer | Captive nut in Sliding Jaw + drive nut in Handwheel |
-| 4 | `M4 × 8 mm` brass heat-set inserts (`Ø5.6 mm`) | Mounting Left & Right End Blocks to Base Frame |
-| 6 | `M3 × 5.5 mm` brass heat-set inserts (`Ø4.0 mm`) | Rail lock screws, Probe Tower mount, Handwheel lock |
-| 4 | `M4 × 16 mm` SHCS + 6× `M3 × 10 mm` SHCS | Structural assembly fasteners |
-| 1 | `M4 × 20 mm` thumbscrew / SHCS | Probe Holder tilt pivot lock |
-| 4 | `Ø10 × 3 mm` N52 Neodymium magnets | Optional steel-bench hold-down |
+| Qty | Item | Use |
+|---|---|---|
+| 2 | Steel rod, 8 mm diameter, 160 mm long | Guide rails |
+| 1 | M8 threaded rod, 190 mm | Leadscrew |
+| 2 | M8 nut, 13 mm across flats | Sliding jaw and handwheel |
+| 3 | M8 thin nut, 4 mm high | Two for the clamping collar, one to lock the handwheel |
+| 2 | M8 washer, 16 mm outside, 1.6 mm thick | Thrust faces of the right block |
+| 4 | M4 x 8 mm heat-set insert, 5.6 mm hole | End blocks |
+| 1 | M4 x 8 mm heat-set insert, 5.6 mm hole | Probe arm |
+| 6 | M3 x 5.5 mm heat-set insert, 4.0 mm hole | Rail locks and probe tower |
+| 4 | M4 x 16 mm cap screw | End blocks, from below |
+| 2 | M3 x 16 mm cap screw | Probe tower, from below |
+| 4 | M3 x 10 mm set screw | Rail locks |
+| 1 | M4 x 25 mm cap screw | Probe arm pivot |
+| 1 | M3 x 25 mm cap screw and nut | Probe pinch |
+| 4 | Magnet, 10 x 3 mm | Optional, for steel benches |
 
----
+## Assembly
 
-## Orthographic Views & Verification
+1. Press the heat-set inserts into the undersides and sides of both end blocks, the underside of the probe tower and the back of the probe arm.
+2. Screw the left block to the base from below. Push both rails in and lock them with set screws.
+3. Push an M8 nut up into the slot under the sliding jaw. Slide the jaw onto the rails.
+4. Lock two thin nuts against each other 40 mm from one end of the rod and put a washer on the side facing that end. Thread the other end through the jaw nut into the left block.
+5. Slide the right block over the rails and the rod so the collar sits in its recess. Screw it to the base and lock the rails.
+6. Add the outer washer, the handwheel, its nut and the thin lock nut. Leave just enough play for the wheel to turn.
+7. Screw the tower to the base from below and fit the probe arm.
 
-![Orthographic Views](docs/img/probevise_ortho.png)
+Print the parts in PETG or ABS. PLA softens near a soldering iron.
 
-### CAD & DFM Verification (`mechanical/fit_report.json`)
-- **CAD Engine:** FreeCAD `1.1.4`
-- **Pairwise Boolean Collision Check (all 11 bodies):** **`0.0 mm³` interference** (`fit_pass: true`)
-- **Wall & Feature DFM:** Min wall `≥ 2.5 mm` around inserts, uniform fillets (`R2.5 / R3.0 / R4.0 mm`), printable in PETG/ABS/Nylon (45% gyroid infill ≈ **340 g**) or CNC-machinable in Al 6061 (≈ **1,608 g**).
-- **Current Validation Status:** Parametric CAD geometry, STEP/STL exports, and 11-body boolean assembly fit are fully verified in FreeCAD 1.1. Physical fabrication (3D printing / CNC) and bench load testing are the next milestone.
+## What was checked
 
-## Regenerating CAD & Renders Locally
-```bash
-# 1. Regenerate all 7 STEP/STL files, full assembly STEP, and fit_report.json
-freecadcmd mechanical/build_probevise.py
+- No interference between the seven printed parts and the fasteners.
+- The jaw was moved through its full travel in nine steps without touching anything.
+- A straight tool path reaches every screw head.
+- Both captive nuts fit through their slots.
+- All results are in `mechanical/fit_report.json`, written by the same script that builds the parts.
 
-# 2. Regenerate studio PNG renders from the STL meshes
-python mechanical/render_studio.py
-```
+## Changes from rev 1.0
+
+- The end blocks and the tower are now screwed on from below. In rev 1.0 there was no way to reach the screw heads.
+- The jaw nut and the handwheel nut can now be inserted. In rev 1.0 both pockets were closed.
+- A collar takes the clamping force. In rev 1.0 nothing stopped the leadscrew from moving out when the jaw was tightened.
+- The rail lock screws now reach the rails.
+- The tower stands outside the jaw travel. In rev 1.0 the jaw hit it with boards narrower than about 77 mm.
+- The clamping range is stated as 10 to 100 mm. The 115 mm of rev 1.0 was not reachable.
+- The grooves run the full jaw width, so long boards can stick out on both sides.
+- The base is 132 mm deep instead of 110 mm.
+
+![Exploded view](docs/img/exploded.jpg)
+
+## Printed parts
+
+| Part | Size (mm) | Volume (cm3) |
+|---|---|---|
+| 01_Base_Frame | 180.0 x 132.0 x 14.0 | 293.2 |
+| 02_End_Block_Left | 24.0 x 92.0 x 56.0 | 116.3 |
+| 03_End_Block_Right | 22.0 x 92.0 x 42.0 | 78.7 |
+| 04_Sliding_Jaw | 24.0 x 92.0 x 55.5 | 110.2 |
+| 05_Knurled_Handwheel | 22.0 x 37.6 x 37.6 | 20.7 |
+| 06_Probe_Clamp_Tower | 22.0 x 16.0 x 72.0 | 21.0 |
+| 07_Probe_Holder_Jaw | 18.0 x 42.5 x 14.0 | 8.9 |
+
+STEP files are in `mechanical/step`, STL files in `mechanical/stl`. To rebuild them, run `freecadcmd mechanical/build_probevise.py` with FreeCAD 1.1.
+
+## License
+
+CERN-OHL-S v2.

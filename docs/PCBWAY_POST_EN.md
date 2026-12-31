@@ -1,33 +1,68 @@
-# ProbeVise-M3: Parametric Dual-Rail PCB Soldering Vise & Oscilloscope Probe Holder
+# ProbeVise-M3: board vise with probe holder
 
-## Overview
-**ProbeVise-M3** is a compact, rigid **180 × 110 mm** mechanical bench fixture engineered in **FreeCAD 1.1** for SMD soldering, firmware flashing, and hands-free oscilloscope probing.
+A 3D printed vise that holds a circuit board flat while you solder or measure, with an arm that keeps an oscilloscope probe in place.
 
-Unlike single-screw plastic vises that rack and bind under clamping load, ProbeVise-M3 runs its sliding jaw on **dual Ø8 × 160 mm linear steel rails** driven by a **central M8 leadscrew** (15–115 mm clamping span). Both jaws feature a **stepped 2.4 mm PCB clamping groove** with a **6.0 mm underside component relief**, holding 0.8–2.0 mm boards firmly without crushing edge-mounted SMD parts.
+**Status:** Rev 1.1 is a checked CAD design. No unit has been printed yet, and clamping force has not been measured.
 
-An integrated **South-rail Probe Clamp Tower** and **Ø10.5 mm split-flexure Probe Holder Jaw** hold standard 9–12 mm oscilloscope probes or pogo-pin holders directly over the clamped PCB.
+## Specification
 
-## Key Mechanical Highlights
-- **Anti-Racking Dual-Rail Carriage:** Two `Ø8 × 160 mm` steel rods (`Y = ±32 mm, Z = 34 mm`) keep the sliding jaw strictly parallel across the full `15–115 mm` travel, with `0.6 mm` floor clearance above the base frame so the jaw glides smoothly without rubbing.
-- **Stepped PCB Jaw + Underside Relief:** `3.0 mm` deep × `2.4 mm` tall clamping slot plus a `4.5 × 6.0 mm` undercut beneath the PCB edge for tall bottom-side capacitors or headers.
-- **Heat-Set Brass Insert Architecture:** Designed around standard `M4 (Ø5.6 × 8.0 mm)` and `M3 (Ø4.0 × 5.5 mm)` heat-set inserts and captive `M8` hex nut pockets (`13.2 mm` AF) so threads never strip in PETG, Nylon, or Resin prints.
-- **Dual-Process DFM (3D Printing + 3-Axis CNC):** All 7 custom parts maintain `≥ 2.5 mm` minimum wall thickness, uniform vertical fillets (`R2.5 / R3.0 / R4.0 mm`), and zero trapped internal overhangs—ready for FDM/SLA/SLS 3D printing (~340 g in PETG at 45% infill) or 3-axis CNC machining in Aluminum 6061.
-- **Verified 0.0 mm³ Boolean Interference:** FreeCAD 1.1 pairwise boolean fit check across all 11 bodies (7 custom parts + 2 guide rails + M8 leadscrew + 80×50×1.6 mm test PCB) reports **`0.0 mm³` collision** (`fit_report.json`).
+- Board width: 10 to 100 mm between the jaws
+- Board thickness: up to 2.0 mm
+- Board length: no limit, the grooves are open at both ends
+- Probe diameter: about 9 to 10.5 mm
+- Base: 180 x 132 x 14 mm
+- Printed volume: 649 cm3 in seven parts, solid
 
-## Assembly Steps
-1. Press **4× M4** and **2× M3** brass heat-set inserts into `01_Base_Frame` (and 4× `M3` rail-lock inserts into `02_End_Block_Left` / `03_End_Block_Right`). Optionally press 4× `Ø10 × 3 mm` Neodymium magnets into the bottom pockets.
-2. Bolt `02_End_Block_Left` to the base with 2× `M4 × 16 mm` SHCS. Insert the two `Ø8 × 160 mm` guide rods.
-3. Drop an `M8` hex nut into the captive pocket of `04_Sliding_Jaw`, slide the jaw onto the dual rails, and thread the `M8 × 178 mm` leadscrew through the jaw into the left block bore.
-4. Slide `03_End_Block_Right` onto the rails and leadscrew, bolt it to the base (2× `M4 × 16 mm`), add an `M8` thrust washer, and lock `05_Knurled_Handwheel` onto the right shaft end (captive `M8` nut + radial `M3` lock screw).
-5. Mount `06_Probe_Clamp_Tower` to the South rail (2× `M3 × 10 mm`) and attach `07_Probe_Holder_Jaw` at the top `M4` pivot with an `M3` pinch screw.
+## Hardware to buy
 
-## Open-Source Repository & Interactive Spec Sheet
-- **GitHub Repository (FreeCAD 1.1 Script + 7 STEP + 7 STL + Assembly STEP):** https://github.com/nguyenhuuthang1206-byte/probevise-m3
-- **Interactive Web Showcase & Material Calculator:** https://nguyenhuuthang1206-byte.github.io/probevise-m3/
+| Qty | Item | Use |
+|---|---|---|
+| 2 | Steel rod, 8 mm diameter, 160 mm long | Guide rails |
+| 1 | M8 threaded rod, 190 mm | Leadscrew |
+| 2 | M8 nut, 13 mm across flats | Sliding jaw and handwheel |
+| 3 | M8 thin nut, 4 mm high | Two for the clamping collar, one to lock the handwheel |
+| 2 | M8 washer, 16 mm outside, 1.6 mm thick | Thrust faces of the right block |
+| 4 | M4 x 8 mm heat-set insert, 5.6 mm hole | End blocks |
+| 1 | M4 x 8 mm heat-set insert, 5.6 mm hole | Probe arm |
+| 6 | M3 x 5.5 mm heat-set insert, 4.0 mm hole | Rail locks and probe tower |
+| 4 | M4 x 16 mm cap screw | End blocks, from below |
+| 2 | M3 x 16 mm cap screw | Probe tower, from below |
+| 4 | M3 x 10 mm set screw | Rail locks |
+| 1 | M4 x 25 mm cap screw | Probe arm pivot |
+| 1 | M3 x 25 mm cap screw and nut | Probe pinch |
+| 4 | Magnet, 10 x 3 mm | Optional, for steel benches |
 
-## Validation Status
-- **Verified:** Parametric FreeCAD 1.1 solid modeling (`isValid = true` on all 7 parts), 11-body pairwise boolean interference check (`0.0 mm³` collision), and STL mesh orthographic/exploded visual inspection.
-- **Next Milestone:** Physical 3D printing (PETG-CF / Resin) and CNC Al 6061 prototype machining for bench clamping stiffness testing.
+## Assembly
 
-## License
-- **CERN-OHL-S v2** (Open-Source Hardware)
+1. Press the heat-set inserts into the undersides and sides of both end blocks, the underside of the probe tower and the back of the probe arm.
+2. Screw the left block to the base from below. Push both rails in and lock them with set screws.
+3. Push an M8 nut up into the slot under the sliding jaw. Slide the jaw onto the rails.
+4. Lock two thin nuts against each other 40 mm from one end of the rod and put a washer on the side facing that end. Thread the other end through the jaw nut into the left block.
+5. Slide the right block over the rails and the rod so the collar sits in its recess. Screw it to the base and lock the rails.
+6. Add the outer washer, the handwheel, its nut and the thin lock nut. Leave just enough play for the wheel to turn.
+7. Screw the tower to the base from below and fit the probe arm.
+
+Print the parts in PETG or ABS. PLA softens near a soldering iron.
+
+## What was checked
+
+- No interference between the seven printed parts and the fasteners.
+- The jaw was moved through its full travel in nine steps without touching anything.
+- A straight tool path reaches every screw head.
+- Both captive nuts fit through their slots.
+- All results are in `mechanical/fit_report.json`, written by the same script that builds the parts.
+
+## Changes from rev 1.0
+
+- The end blocks and the tower are now screwed on from below. In rev 1.0 there was no way to reach the screw heads.
+- The jaw nut and the handwheel nut can now be inserted. In rev 1.0 both pockets were closed.
+- A collar takes the clamping force. In rev 1.0 nothing stopped the leadscrew from moving out when the jaw was tightened.
+- The rail lock screws now reach the rails.
+- The tower stands outside the jaw travel. In rev 1.0 the jaw hit it with boards narrower than about 77 mm.
+- The clamping range is stated as 10 to 100 mm. The 115 mm of rev 1.0 was not reachable.
+- The grooves run the full jaw width, so long boards can stick out on both sides.
+- The base is 132 mm deep instead of 110 mm.
+
+All images are renders made from the CAD files.
+Source files: https://github.com/nguyenhuuthang1206-byte/probevise-m3
+License: CERN-OHL-S v2.
