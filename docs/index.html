@@ -53,6 +53,16 @@
     th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
     th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; }
     footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .cad-card { margin-bottom: 24px; }
+    .cad-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .cad-btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .cad-btn { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; font-size: 0.8rem; cursor: pointer; }
+    .cad-btn:hover, .cad-btn.active { border-color: var(--accent); color: var(--accent); }
+    .cad-stage { width: 100%; height: 430px; border-radius: 10px; border: 1px solid var(--border); overflow: hidden; background: #0a0f16; }
+    .cad-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; font-size: 0.8rem; color: var(--muted); }
+    .cad-legend { display: flex; flex-wrap: wrap; gap: 10px; }
+    .cad-chip { display: inline-flex; align-items: center; gap: 5px; }
+    .cad-chip i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
   </style>
 </head>
 <body>
@@ -76,6 +86,27 @@
     </div>
 
     <img class="hero-img" src="img/probevise_cover_7x5.png" alt="ProbeVise-M3 Isometric Studio Render" />
+
+    <div class="card cad-card" id="cad-viewer">
+      <div class="cad-bar">
+        <h2 style="margin:0;">Interactive 3D Mechanical Assembly (7 Live STL Parts)</h2>
+        <div class="cad-btns">
+          <label style="margin:0;display:flex;align-items:center;gap:6px;font-size:0.82rem;">Explode <strong class="cad-explode-val" style="color:var(--accent);">0%</strong>
+            <input class="cad-explode" type="range" min="0" max="100" value="0" style="width:110px;accent-color:var(--accent);" />
+          </label>
+          <button class="cad-btn" data-cad-act="iso">Iso</button>
+          <button class="cad-btn" data-cad-act="top">Top</button>
+          <button class="cad-btn" data-cad-act="front">Front</button>
+          <button class="cad-btn" data-cad-act="wire">Wireframe</button>
+          <button class="cad-btn active" data-cad-act="spin">Auto-Spin</button>
+        </div>
+      </div>
+      <div class="cad-stage"></div>
+      <div class="cad-foot">
+        <div class="cad-legend"></div>
+        <span class="cad-status">Loading 7 binary STL parts...</span>
+      </div>
+    </div>
 
     <div class="grid-2">
       <div class="card">
@@ -154,6 +185,26 @@
     matEl.addEventListener('change', update);
     lenEl.addEventListener('input', update);
     update();
+  </script>
+  <script type="module">
+    import { initCadViewer } from './cad_viewer.js';
+    initCadViewer('cad-viewer', {
+      bg: 0x0a0f16,
+      parts: [
+        { name: 'Base Frame', url: 'models/01_base_frame.stl', color: 0x334155, explode: [0, 0, -18] },
+        { name: 'Left End Block', url: 'models/02_end_left.stl', color: 0x475569, explode: [-24, 0, 8] },
+        { name: 'Right End Block', url: 'models/03_end_right.stl', color: 0x475569, explode: [24, 0, 8] },
+        { name: 'Sliding Jaw', url: 'models/04_sliding_jaw.stl', color: 0xf97316, explode: [0, 0, 28] },
+        { name: 'Knurled Handwheel', url: 'models/05_handwheel.stl', color: 0xfb923c, explode: [46, 0, 8] },
+        { name: 'Probe Tower', url: 'models/06_probe_tower.stl', color: 0x2dd4bf, explode: [0, -24, 16] },
+        { name: 'Probe Holder Jaw', url: 'models/07_probe_jaw.stl', color: 0x14b8a6, explode: [0, -24, 38] },
+      ],
+      primitives: [
+        { name: 'Ø8 Steel Rail (Front)', type: 'cylinder', r: 4, len: 160, axis: 'x', pos: [0, -32, 34], color: 0xcbd5e1, metalness: 0.85, roughness: 0.2, explode: [0, -14, 14] },
+        { name: 'Ø8 Steel Rail (Rear)', type: 'cylinder', r: 4, len: 160, axis: 'x', pos: [0, 32, 34], color: 0xcbd5e1, metalness: 0.85, roughness: 0.2, explode: [0, 14, 14] },
+        { name: 'M8 Leadscrew', type: 'cylinder', r: 4, len: 178, axis: 'x', pos: [4, 0, 34], color: 0x94a3b8, metalness: 0.8, roughness: 0.25, explode: [0, 0, 14] },
+      ],
+    });
   </script>
 </body>
 </html>
